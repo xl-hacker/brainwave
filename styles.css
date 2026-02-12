@@ -1,0 +1,343 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
+:root {
+  --bg: #101112;
+  --bg-2: #1a1b1e;
+  --panel: #f6f2e9;
+  --ink: #1e1e1e;
+  --muted: #6a6a6a;
+  --accent: #e07a5f;
+  --accent-2: #3d8a89;
+  --shadow: rgba(16, 16, 18, 0.25);
+  --radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.08), transparent 45%),
+    radial-gradient(circle at 80% 0%, rgba(224, 122, 95, 0.18), transparent 50%),
+    linear-gradient(135deg, #0e0f10, #1c1f22 55%, #171719);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+}
+
+.app {
+  width: min(920px, 95vw);
+  background: var(--panel);
+  border-radius: calc(var(--radius) + 4px);
+  padding: 32px;
+  box-shadow: 0 30px 60px var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.app::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(transparent 0 32px, rgba(0, 0, 0, 0.04) 32px 33px) 0 0 / 100% 33px,
+    linear-gradient(90deg, transparent 0 32px, rgba(0, 0, 0, 0.04) 32px 33px) 0 0 / 33px 100%;
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  position: relative;
+  z-index: 1;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+h1 {
+  margin: 0 0 6px;
+  font-family: "DM Serif Display", "Space Grotesk", serif;
+  font-size: clamp(2.2rem, 3vw, 3rem);
+  letter-spacing: 0.5px;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.attempts {
+  font-weight: 600;
+  color: var(--accent-2);
+  background: rgba(61, 138, 137, 0.15);
+  padding: 8px 14px;
+  border-radius: 999px;
+}
+
+.board {
+  margin-top: 24px;
+  display: grid;
+  gap: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.history {
+  display: grid;
+  gap: 12px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.row.history-row {
+  align-items: center;
+  grid-template-columns: repeat(4, 1fr) 88px;
+  padding: 10px 12px;
+  background: rgba(0, 0, 0, 0.04);
+  border-radius: 12px;
+  animation: slideIn 0.3s ease;
+}
+
+.row.history-row .slot {
+  cursor: default;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.slot {
+  aspect-ratio: 1;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.06);
+  border: 2px dashed rgba(0, 0, 0, 0.2);
+  display: grid;
+  place-items: center;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.2s ease, border 0.2s ease;
+}
+
+.slot::after {
+  content: "";
+  width: 70%;
+  height: 70%;
+  border-radius: 12px;
+  background: transparent;
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease;
+}
+
+.slot.filled {
+  border: 2px solid rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+.slot.filled::after {
+  transform: scale(0.92);
+}
+
+.slot .chip {
+  position: absolute;
+  inset: 12%;
+  border-radius: 12px;
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.18);
+}
+
+.current {
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  padding-top: 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.row-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.btn {
+  border: none;
+  background: var(--ink);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: #1a1a1a;
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  box-shadow: none;
+  transform: none;
+}
+
+.palette {
+  margin-top: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.palette-title {
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.colors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+  gap: 12px;
+}
+
+.color-btn {
+  border: none;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+}
+
+.color-btn::after {
+  content: "";
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--color);
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.22);
+}
+
+.color-btn.selected {
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.2), 0 10px 18px rgba(0, 0, 0, 0.18);
+  transform: translateY(-2px);
+}
+
+.legend {
+  margin-top: 24px;
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 0.95rem;
+}
+
+.hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.peg {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid rgba(0, 0, 0, 0.3);
+  display: inline-block;
+}
+
+.peg.black {
+  background: #1a1a1a;
+  border-color: #1a1a1a;
+  border-radius: 4px;
+}
+
+.peg.white {
+  background: transparent;
+  border-color: var(--accent);
+  border-style: solid;
+  box-shadow: inset 0 0 0 2px rgba(224, 122, 95, 0.15);
+}
+
+.peg.empty {
+  background: transparent;
+  border-style: dashed;
+  opacity: 0.5;
+}
+
+.hint-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  justify-items: center;
+}
+
+.status {
+  margin-top: 18px;
+  font-weight: 600;
+  color: var(--accent-2);
+  min-height: 24px;
+}
+
+.status .code-chip {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  margin-left: 6px;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 720px) {
+  .app {
+    padding: 24px 20px;
+  }
+
+  .row.history-row {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  .row.history-row .hint-grid {
+    grid-column: 1 / -1;
+    justify-content: start;
+  }
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mastermind</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="top">
+        <div>
+          <h1>Mastermind</h1>
+          <p class="subtitle">Guess the 4-color code. Colors can repeat.</p>
+        </div>
+        <div class="controls">
+          <button id="new-game" class="btn">New Game</button>
+          <div class="attempts" id="attempts">Attempts: 0 / 10</div>
+        </div>
+      </header>
+
+      <section class="board" aria-live="polite">
+        <div class="history" id="history"></div>
+
+        <div class="current">
+          <div class="row" id="current-row" aria-label="Current guess">
+            <div class="slot" data-slot="0"></div>
+            <div class="slot" data-slot="1"></div>
+            <div class="slot" data-slot="2"></div>
+            <div class="slot" data-slot="3"></div>
+          </div>
+          <div class="row-actions">
+            <button id="clear-guess" class="btn ghost">Clear</button>
+            <button id="submit-guess" class="btn primary" disabled>Submit Guess</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="palette" aria-label="Color palette">
+        <div class="palette-title">Pick a color, then click a slot</div>
+        <div class="colors" id="colors"></div>
+      </section>
+
+      <section class="legend">
+        <div class="hint">
+          <span class="peg black"></span>
+          <span>Exact match (color + position)</span>
+        </div>
+        <div class="hint">
+          <span class="peg white"></span>
+          <span>Color match (wrong position)</span>
+        </div>
+      </section>
+
+      <div id="status" class="status" role="status"></div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
